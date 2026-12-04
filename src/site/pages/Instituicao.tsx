@@ -3,6 +3,7 @@ import { Eye, Mountains, Target } from "@phosphor-icons/react";
 import { SEO } from "../seo";
 import SiteLayout from "../components/SiteLayout";
 import { BlurText, Reveal } from "../components/motion";
+import PresidentsTimeline, { type Term } from "../components/PresidentsTimeline";
 
 const PHILOSOPHY: { title: string; text: string; icon: ReactNode }[] = [
   {
@@ -22,18 +23,19 @@ const PHILOSOPHY: { title: string; text: string; icon: ReactNode }[] = [
   },
 ];
 
-// Reproduzido exatamente como publicado no site original (inclusive a repetição de 2013–2020).
-const PRESIDENTS = [
-  ["2005 a 2007", "Paulo Henrique Felipetto Malta"],
-  ["2008 a 2010", "Juliano Duailibi Baungart"],
-  ["2011 a 2012", "Velenice Dias de Almeida"],
-  ["2013 a 2014", "Velenice Dias de Almeida"],
-  ["2015 a 2016", "Velenice Dias de Almeida"],
-  ["2017 a 2018", "Velenice Dias de Almeida"],
-  ["2019 a 2020", "Velenice Dias de Almeida"],
-  ["2021 a 2022", "Niuara Ribeiro Roberto Borges"],
-  ["2023 a 2024", "Wellington Ribeiro Campos"],
-  ["2025 a 2026", "Wellington Ribeiro Campos"],
+// Um item por mandato (como no site original, inclusive os mandatos seguidos de Velenice e de Wellington).
+const PRESIDENTS: Term[] = [
+  { from: 2005, to: 2007, name: "Paulo Henrique Felipetto Malta" },
+  { from: 2008, to: 2010, name: "Juliano Duailibi Baungart" },
+  { from: 2011, to: 2012, name: "Velenice Dias de Almeida" },
+  { from: 2013, to: 2014, name: "Velenice Dias de Almeida" },
+  { from: 2015, to: 2016, name: "Velenice Dias de Almeida" },
+  { from: 2017, to: 2018, name: "Velenice Dias de Almeida" },
+  { from: 2019, to: 2020, name: "Velenice Dias de Almeida" },
+  { from: 2021, to: 2022, name: "Niuara Ribeiro Roberto Borges" },
+  { from: 2023, to: 2024, name: "Wellington Ribeiro Campos" },
+  { from: 2025, to: 2026, name: "Wellington Ribeiro Campos" },
+  { from: 2027, to: 2028, name: "Wellington Ribeiro Campos" },
 ];
 
 const paragraph = "type-lead text-balance whitespace-pre-wrap text-[#2a2d33]/80";
@@ -88,9 +90,9 @@ const Instituicao = () => (
       </div>
     </section>
 
-    {/* Presidentes */}
-    <section className="px-6 pb-4 pt-8 min-[810px]:px-16 min-[810px]:pb-16 min-[810px]:pt-16 min-[1200px]:pt-[90px]">
-      <div className="border-b border-[#2a2d33]/10">
+    {/* Presidentes — rolagem horizontal (content-visibility desligado: a seção prende a tela ao rolar) */}
+    <section className="pb-16 pt-8 min-[810px]:pt-16 min-[1200px]:pb-24 min-[1200px]:pt-[90px]" style={{ contentVisibility: "visible" }}>
+      <div className="px-6 min-[810px]:px-16">
         <h2 className="type-title text-balance px-4 text-center text-[#0061ff] min-[810px]:px-0">
           <BlurText text="Presidentes que marcaram nossa história" />
         </h2>
@@ -101,29 +103,8 @@ const Instituicao = () => (
             comerciais em Mato Grosso.
           </p>
         </Reveal>
-
-        <div className="relative mt-6 pb-8 pt-[62px] min-[810px]:pt-8">
-          <span className="absolute bottom-0 left-[5px] top-0 w-0.5 bg-[#e0e0e0] min-[810px]:left-1/2 min-[810px]:-translate-x-1/2" />
-          <ol className="space-y-7">
-            {PRESIDENTS.map(([period, name], i) => {
-              const right = i % 2 === 1;
-              return (
-                <li key={period} className="relative min-[810px]:grid min-[810px]:grid-cols-2 min-[810px]:gap-[88px] min-[810px]:px-5">
-                  <span className="absolute left-0 top-1/2 z-10 h-3 w-3 -translate-y-1/2 rounded-full bg-[#0061ff] ring-4 ring-white min-[810px]:left-1/2 min-[810px]:ring-0" />
-                  <Reveal
-                    blur
-                    y={20}
-                    className={`ml-8 rounded-2xl bg-white p-4 shadow-[0_4px_20px_rgba(0,0,0,0.08)] min-[810px]:ml-0 min-[810px]:w-auto min-[810px]:p-6 ${right ? "min-[810px]:col-start-2" : ""}`}
-                  >
-                    <p className="type-small !font-medium text-[#666]">{period}</p>
-                    <p className="type-card mt-1.5 text-black">{name}</p>
-                  </Reveal>
-                </li>
-              );
-            })}
-          </ol>
-        </div>
       </div>
+      <PresidentsTimeline terms={PRESIDENTS} />
     </section>
   </SiteLayout>
 );
