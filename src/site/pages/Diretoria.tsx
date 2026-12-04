@@ -12,18 +12,19 @@ type Member = { name: string; role: string; office: string; extra?: string; phot
 const DIRETORIA: Member[] = [
   { name: "Wellington Ribeiro Campos", role: "Presidente", office: "Tabelião do 2º Ofício de Itiquira/MT", photo: "Pv3Hm52MF3lS2X5Sp3L5a93Y", position: "50.8% 26%" },
   { name: "Ricardo Fabricio Seganfredo", role: "Vice-Presidente", office: "Tabelião do 2º Ofício de Pontes e Lacerda/MT", photo: "LsFhPszEKRtGgOZsaUhRI8GAeo" },
-  { name: "Mauro Pereira da Silva", role: "Secretário Geral", office: "Tabelião do 2º Ofício de Tangará da Serra/MT", photo: "I6rb8GMBzjULBa2R91LX2pxMvGc" },
+  { name: "Mauro Pereira da Silva", role: "Secretário-Geral", office: "Tabelião do 2º Ofício de Tangará da Serra/MT", photo: "I6rb8GMBzjULBa2R91LX2pxMvGc" },
   { name: "Marcelo Farias Machado", role: "1º Tesoureiro", office: "Tabelião do 2º Ofício de Jaciara/MT", photo: "gtLtLmNOcE9u6esgHgN0mZv6d8k" },
   { name: "Edivaldo Mauricio Semensato", role: "2º Tesoureiro", office: "Tabelião do 2º Ofício de Tabaporã/MT", extra: "Presidente CNB/MT", photo: "kLPQ2Vzn9NMKSsSjLtKx25Zdp0" },
-  { name: "Bianca de Oliveira Borges", role: "1º Secretário", office: "Tabeliã do 2º Ofício de Colniza/MT", photo: "YxBWy0ZEnVDLnVzZOVzJt2oFY" },
+  { name: "Bianca de Oliveira Borges", role: "1ª Secretária", office: "Tabeliã do 2º Ofício de Colniza/MT", photo: "YxBWy0ZEnVDLnVzZOVzJt2oFY" },
+  { name: "Ingrid Gil Sales Barreto", role: "2ª Secretária", office: "Tabeliã do 2º Ofício de Nobres/MT", photo: "aS14Ggj7OTPHcQ9nATHu6gVl3uE" },
 ];
 
 const CONSELHO: Member[] = [
   { name: "Velenice Dias de Almeida", role: "1º Titular", office: "Tabeliã do 2º Ofício de Primavera do Leste/MT", extra: "Presidente ANOREG/MT", photo: "XBoD8gMZgXAi7IfyqeG2ybpBbvs" },
   { name: "Dirceu da Silva", role: "2º Titular", office: "Tabelião do 2º Ofício de Nova Monte Verde/MT", photo: "AP6pqJAtGDu5fCwPOgrqlncFFfk" },
-  { name: "Ingrid Gil Sales Barreto", role: "3º Titular", office: "Tabeliã do 2º Ofício de Nobres/MT", photo: "aS14Ggj7OTPHcQ9nATHu6gVl3uE" },
-  { name: "Wagner Oliveira de Melo", role: "1º Suplente", office: "Tabelião do 2º Ofício de Pedra Preta/MT", photo: "UiMJMtxtf9amDjtkwzm3BeM9jIE" },
-  { name: "Maria de Nazaret de Souza Pires", role: "2º Suplente", office: "Tabelião do 2º Ofício de Nova Vila Rica/MT", photo: "d5fz6pwv6DAwOgYKAYY3P9cCLY" },
+  { name: "Rubismara Rodrigues Sales", role: "3º Titular", office: "Tabeliã do 2º Ofício de Rosário Oeste/MT", photo: "diretoria-rubismara-sales" },
+  { name: "Jaime Secundino Hipólito Neto", role: "1º Suplente", office: "Tabelião do 2º Ofício de Feliz Natal/MT", photo: "diretoria-jaime-hipolito" },
+  { name: "Cristina Cruz Bergamaschi", role: "2º Suplente", office: "Tabeliã do 2º Ofício de Canarana/MT", photo: "diretoria-cristina-bergamaschi" },
   { name: "Vanessa Silva Tiago Fujii", role: "3º Suplente", office: "Tabeliã do 2º Ofício de Nortelândia/MT", photo: "abBslLoh1BYJAS8BscQ1JtrPtA" },
 ];
 
@@ -136,7 +137,8 @@ const Header = ({
 
 const Grid = ({ members, delay = 0, immediate = false }: { members: Member[]; delay?: number; immediate?: boolean }) => (
   <Reveal y={10} delay={delay} immediate={immediate} transition={{ type: "spring", bounce: 0, duration: 0.6 }}>
-    <div className="mx-auto mt-8 grid w-full grid-cols-1 min-[680px]:w-fit items-start gap-8 min-[680px]:grid-cols-2 min-[1000px]:grid-cols-3">
+    {/* flex (e não grid): a última fileira incompleta fica centralizada (ex.: a Diretoria tem 7 cards) */}
+    <div className="mx-auto mt-8 flex w-full flex-wrap items-start justify-center gap-8 min-[680px]:max-w-[632px] min-[1000px]:max-w-[964px]">
       {members.map((m, i) => (
         <MemberCard key={m.name} m={m} priority={immediate && i < 3} />
       ))}
