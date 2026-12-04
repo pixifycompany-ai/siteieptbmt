@@ -149,7 +149,7 @@ const Grid = ({ members, delay = 0, immediate = false }: { members: Member[]; de
 const Diretoria = () => (
   <SiteLayout {...SEO["/diretoria"]}>
     <section className="px-6 pb-16 pt-[53px] min-[810px]:px-[72px] min-[810px]:pt-16 min-[1200px]:pt-[110px]">
-      <Header badge="Gestão 2025/2026" title="Diretoria" immediate page />
+      <Header badge="Gestão 2027/2028" title="Diretoria" immediate page />
       <Grid members={DIRETORIA} delay={0.4} immediate />
       <div className="mt-16">
         <Header badge="Titulares e Suplentes" title="Conselho Fiscal" />

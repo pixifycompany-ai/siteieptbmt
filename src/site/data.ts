@@ -36,7 +36,7 @@ export type MenuItem = { title: string; description: string; href: string; exter
 
 export const INSTITUCIONAL_MENU: MenuItem[] = [
   { title: "A Instituição", description: "Um pouco da história da instituição", href: "/instituicao" },
-  { title: "Diretoria", description: "Atual diretoria — 2025/2026", href: "/diretoria" },
+  { title: "Diretoria", description: "Atual diretoria — 2027/2028", href: "/diretoria" },
   { title: "Nossa Equipe", description: "Quem faz acontecer", href: "/equipe" },
   {
     title: "Cartórios de Protesto",

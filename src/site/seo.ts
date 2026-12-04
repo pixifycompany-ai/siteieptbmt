@@ -26,7 +26,7 @@ export const SEO: Record<string, { title: string; description: string }> = {
   "/diretoria": {
     title: "Diretoria | Cartórios de Protesto de Mato Grosso",
     description:
-      "Diretoria e Conselho Fiscal do IEPTB-MT, gestão 2025/2026: os tabeliães de protesto que conduzem o instituto em Mato Grosso.",
+      "Diretoria e Conselho Fiscal do IEPTB-MT, gestão 2027/2028: os tabeliães de protesto que conduzem o instituto em Mato Grosso.",
   },
   "/equipe": {
     title: "Nossa Equipe | Cartórios de Protesto de Mato Grosso",
