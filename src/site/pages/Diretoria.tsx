@@ -135,22 +135,48 @@ const Header = ({
   </div>
 );
 
-const Grid = ({ members, delay = 0, immediate = false }: { members: Member[]; delay?: number; immediate?: boolean }) => (
-  <Reveal y={10} delay={delay} immediate={immediate} transition={{ type: "spring", bounce: 0, duration: 0.6 }}>
-    {/* flex (e não grid): a última fileira incompleta fica centralizada (ex.: a Diretoria tem 7 cards) */}
-    <div className="mx-auto mt-8 flex w-full flex-wrap items-start justify-center gap-8 min-[680px]:max-w-[632px] min-[1000px]:max-w-[964px]">
-      {members.map((m, i) => (
-        <MemberCard key={m.name} m={m} priority={immediate && i < 3} />
-      ))}
-    </div>
-  </Reveal>
-);
+/**
+ * `rows`: quantos cards vão em cada fileira (ex.: [3, 2, 2] deixa os tesoureiros juntos e as secretárias juntas).
+ * Sem `rows`, os cards seguem em fileiras de 3. Fileiras incompletas ficam centralizadas.
+ */
+const Grid = ({
+  members,
+  rows,
+  delay = 0,
+  immediate = false,
+}: {
+  members: Member[];
+  rows?: number[];
+  delay?: number;
+  immediate?: boolean;
+}) => {
+  const groups: Member[][] = [];
+  let start = 0;
+  for (const n of rows ?? [members.length]) {
+    groups.push(members.slice(start, start + n));
+    start += n;
+  }
+  return (
+    <Reveal y={10} delay={delay} immediate={immediate} transition={{ type: "spring", bounce: 0, duration: 0.6 }}>
+      <div className="mx-auto mt-8 flex w-full flex-col gap-8 min-[680px]:max-w-[632px] min-[1000px]:max-w-[964px]">
+        {groups.map((g, gi) => (
+          <div key={gi} className="flex flex-wrap items-start justify-center gap-8">
+            {g.map((m) => (
+              <MemberCard key={m.name} m={m} priority={immediate && members.indexOf(m) < 3} />
+            ))}
+          </div>
+        ))}
+      </div>
+    </Reveal>
+  );
+};
 
 const Diretoria = () => (
   <SiteLayout {...SEO["/diretoria"]}>
     <section className="px-6 pb-16 pt-[53px] min-[810px]:px-[72px] min-[810px]:pt-16 min-[1200px]:pt-[110px]">
       <Header badge="Gestão 2027/2028" title="Diretoria" immediate page />
-      <Grid members={DIRETORIA} delay={0.4} immediate />
+      {/* Presidência e Secretaria-Geral · tesoureiros · secretárias */}
+      <Grid members={DIRETORIA} rows={[3, 2, 2]} delay={0.4} immediate />
       <div className="mt-16">
         <Header badge="Titulares e Suplentes" title="Conselho Fiscal" />
         <Grid members={CONSELHO} delay={0.4} />
