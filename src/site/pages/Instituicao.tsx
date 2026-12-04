@@ -90,9 +90,9 @@ const Instituicao = () => (
       </div>
     </section>
 
-    {/* Presidentes — rolagem horizontal (content-visibility desligado: a seção prende a tela ao rolar) */}
-    <section className="pb-16 pt-8 min-[810px]:pt-16 min-[1200px]:pb-24 min-[1200px]:pt-[90px]" style={{ contentVisibility: "visible" }}>
-      <div className="px-6 min-[810px]:px-16">
+    {/* Presidentes */}
+    <section className="px-6 pb-4 pt-8 min-[810px]:px-16 min-[810px]:pb-16 min-[810px]:pt-16 min-[1200px]:pt-[90px]">
+      <div className="border-b border-[#2a2d33]/10">
         <h2 className="type-title text-balance px-4 text-center text-[#0061ff] min-[810px]:px-0">
           <BlurText text="Presidentes que marcaram nossa história" />
         </h2>
@@ -103,8 +103,8 @@ const Instituicao = () => (
             comerciais em Mato Grosso.
           </p>
         </Reveal>
+        <PresidentsTimeline terms={PRESIDENTS} />
       </div>
-      <PresidentsTimeline terms={PRESIDENTS} />
     </section>
   </SiteLayout>
 );
